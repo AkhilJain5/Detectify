@@ -2,6 +2,8 @@
 
 A real-time object detection application powered by **YOLOv7-tiny** and the **COCO dataset**. It detects objects from a webcam stream, an uploaded image, or a video file and displays labeled bounding boxes with confidence scores.
 
+**Live Demo**: https://github.com/AkhilJain5/Detectify
+
 The project includes:
 - A browser-based application that runs object detection locally using **ONNX Runtime Web**.
 - A Python/OpenCV notebook for running detection from a webcam.
