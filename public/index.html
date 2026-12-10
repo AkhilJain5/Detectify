@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Object Detection System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Object Detection System</h1>
+    <p class="tagline">Real-time YOLOv7-tiny detection of 80 object types, running in your browser</p>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="view" id="view">
+        <canvas id="canvas" width="640" height="480"></canvas>
+        <div class="placeholder" id="placeholder">
+          <p id="loadMsg">Loading model…</p>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+          <div class="sources" id="sources" hidden>
+            <button id="camBtn" class="primary">Use webcam</button>
+            <label class="filebtn">Open image or video
+              <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+            </label>
+          </div>
+          <p class="hint">Everything runs on this device. Nothing is uploaded.</p>
+        </div>
+      </div>
+      <div class="bottombar">
+        <button id="stopBtn" disabled>Stop</button>
+        <label class="filebtn small">Open file
+          <input type="file" id="fileInput2" accept="image/*,video/*" hidden>
+        </label>
+        <button id="camBtn2">Webcam</button>
+        <span class="stat" id="stats"></span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Detected</h2>
+      <ul id="list" class="list"><li class="empty">Nothing yet</li></ul>
+      <label class="slider">Minimum confidence <output id="confOut">50%</output>
+        <input type="range" id="conf" min="0.2" max="0.9" step="0.05" value="0.5"></label>
+      <label class="toggle"><input type="checkbox" id="mirror" checked> Mirror webcam</label>
+    </aside>
+  </main>
+
+  <footer>Model: YOLOv7-tiny (COCO), converted from the project's Darknet weights. Runtime: ONNX Runtime Web.</footer>
+  <video id="video" playsinline muted hidden></video>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
